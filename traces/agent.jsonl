@@ -1,0 +1,192 @@
+{"time": "2026-11-28T10:57:16.837515+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null}
+{"time": "2026-11-28T10:57:43.869630+00:00", "action": "create_complaint", "outcome": "submitted", "ticket_id": "NV-20261128-0001"}
+{"time": "2026-11-28T10:58:06.485377+00:00", "action": "track_complaint", "outcome": "found", "ticket_id": "NV-20261128-0001"}
+{"time": "2026-11-28T11:04:28.013755+00:00", "action": "analyze_complaint", "outcome": "failed", "ticket_id": null}
+{"time": "2026-11-28T11:06:04.985565+00:00", "action": "analyze_complaint", "outcome": "failed", "ticket_id": null}
+{"time": "2026-11-28T11:11:28.879566+00:00", "action": "analyze_complaint", "outcome": "failed", "ticket_id": null}
+{"time": "2026-11-28T11:16:13.057101+00:00", "action": "analyze_complaint", "outcome": "failed", "ticket_id": null}
+{"time": "2026-11-28T11:22:58.254862+00:00", "action": "analyze_complaint", "outcome": "local_fallback", "ticket_id": null}
+{"time": "2026-11-28T11:23:13.092183+00:00", "action": "create_complaint", "outcome": "submitted", "ticket_id": "NV-20261128-0002"}
+{"time": "2026-11-28T11:23:26.772266+00:00", "action": "track_complaint", "outcome": "found", "ticket_id": "NV-20261128-0002"}
+{"time": "2026-11-28T11:44:21.132933+00:00", "action": "analyze_complaint", "outcome": "local_fallback", "ticket_id": null}
+{"time": "2026-11-28T11:44:42.813432+00:00", "action": "analyze_complaint", "outcome": "local_fallback", "ticket_id": null}
+{"time": "2026-11-28T11:45:24.414672+00:00", "action": "analyze_complaint", "outcome": "local_fallback", "ticket_id": null}
+{"time": "2026-11-28T11:45:58.581045+00:00", "action": "analyze_complaint", "outcome": "failed", "ticket_id": null}
+{"time": "2026-11-28T11:46:26.264202+00:00", "action": "analyze_complaint", "outcome": "local_fallback", "ticket_id": null}
+{"time": "2026-11-28T11:47:04.458645+00:00", "action": "analyze_complaint", "outcome": "local_fallback", "ticket_id": null}
+{"time": "2026-11-28T11:47:04.474453+00:00", "action": "create_complaint", "outcome": "submitted", "ticket_id": "NV-20261128-0003"}
+{"time": "2026-11-28T11:49:39.603310+00:00", "action": "track_complaint", "outcome": "found", "ticket_id": "NV-20261128-0003"}
+{"time": "2026-11-28T12:21:15.025457+00:00", "action": "analyze_complaint", "outcome": "local_fallback", "ticket_id": null}
+{"time": "2026-11-28T12:30:29.178580+00:00", "action": "analyze_complaint", "outcome": "failed", "ticket_id": null}
+{"time": "2026-11-28T13:36:41.362812+00:00", "action": "analyze_complaint", "outcome": "failed", "ticket_id": null}
+{"time": "2026-11-28T13:37:36.476617+00:00", "action": "analyze_complaint", "outcome": "failed", "ticket_id": null}
+{"time": "2026-11-28T13:43:24.387974+00:00", "action": "analyze_complaint", "outcome": "failed", "ticket_id": null}
+{"time": "2026-11-28T14:00:17.036021+00:00", "action": "analyze_complaint", "outcome": "failed", "ticket_id": null}
+{"time": "2026-11-28T14:02:45.038974+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null}
+{"time": "2026-11-28T14:02:45.046860+00:00", "action": "create_complaint", "outcome": "submitted", "ticket_id": "NV-20261128-0004"}
+{"time": "2026-11-28T14:02:59.984435+00:00", "action": "track_complaint", "outcome": "found", "ticket_id": "NV-20261128-0004"}
+{"time": "2026-11-28T14:03:34.730706+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null}
+{"time": "2026-11-28T14:03:34.738369+00:00", "action": "create_complaint", "outcome": "submitted", "ticket_id": "NV-20261128-0005"}
+{"time": "2026-11-28T14:04:03.206451+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null}
+{"time": "2026-11-28T14:04:03.215776+00:00", "action": "create_complaint", "outcome": "submitted", "ticket_id": "NV-20261128-0006"}
+{"time": "2026-11-28T14:04:16.759103+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null}
+{"time": "2026-11-28T14:04:16.766640+00:00", "action": "create_complaint", "outcome": "submitted", "ticket_id": "NV-20261128-0007"}
+{"time": "2026-11-28T14:05:05.154896+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null}
+{"time": "2026-11-28T14:05:36.803847+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null}
+{"time": "2026-11-28T14:05:36.810772+00:00", "action": "create_complaint", "outcome": "submitted", "ticket_id": "NV-20261128-0008"}
+{"time": "2026-11-28T14:05:42.176268+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null}
+{"time": "2026-11-28T14:05:42.181994+00:00", "action": "create_complaint", "outcome": "submitted", "ticket_id": "NV-20261128-0009"}
+{"time": "2026-11-28T14:07:22.777097+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null}
+{"time": "2026-11-28T14:07:30.952833+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null}
+{"time": "2026-11-28T14:07:51.413828+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null}
+{"time": "2026-11-28T14:07:58.885822+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null}
+{"time": "2026-11-28T14:08:06.971715+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null}
+{"time": "2026-11-28T14:08:15.825768+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null}
+{"time": "2026-11-28T14:12:12.831871+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null}
+{"time": "2026-11-28T14:12:56.151200+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null}
+{"time": "2026-11-28T14:14:05.880587+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null}
+{"time": "2026-11-28T14:14:05.891085+00:00", "action": "create_complaint", "outcome": "submitted", "ticket_id": "NV-20261128-0010"}
+{"time": "2026-11-28T14:15:20.588236+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null}
+{"time": "2026-11-28T14:28:25.993318+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null}
+{"time": "2026-11-28T14:31:57.372200+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null}
+{"time": "2026-11-28T14:37:17.973293+00:00", "action": "analyze_complaint", "outcome": "rejected_out_of_scope", "ticket_id": null}
+{"time": "2026-11-28T14:37:25.180137+00:00", "action": "analyze_complaint", "outcome": "rejected_out_of_scope", "ticket_id": null}
+{"time": "2026-11-28T14:42:42.287057+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null}
+{"time": "2026-11-28T14:42:42.298428+00:00", "action": "create_complaint", "outcome": "submitted", "ticket_id": "NV-20261128-0011"}
+{"time": "2026-11-28T14:43:59.368316+00:00", "action": "track_complaint", "outcome": "found", "ticket_id": "NV-20261128-0011"}
+{"time": "2026-11-28T14:45:21.336923+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null}
+{"time": "2026-11-28T14:46:22.509528+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null}
+{"time": "2026-11-28T14:46:44.322222+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null}
+{"time": "2026-11-28T14:46:44.335201+00:00", "action": "create_complaint", "outcome": "submitted", "ticket_id": "NV-20261128-0012"}
+{"time": "2026-11-28T14:47:02.887374+00:00", "action": "track_complaint", "outcome": "found", "ticket_id": "NV-20261128-0012"}
+{"time": "2026-11-28T14:47:45.044601+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null}
+{"time": "2026-11-28T14:47:45.052626+00:00", "action": "create_complaint", "outcome": "submitted", "ticket_id": "NV-20261128-0013"}
+{"time": "2026-11-28T14:48:08.801587+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null}
+{"time": "2026-11-28T14:48:08.808636+00:00", "action": "create_complaint", "outcome": "submitted", "ticket_id": "NV-20261128-0014"}
+{"time": "2026-11-28T14:56:02.150920+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null}
+{"time": "2026-11-28T14:56:19.199000+00:00", "action": "create_complaint", "outcome": "submitted", "ticket_id": "NV-20261128-0015"}
+{"time": "2026-11-28T15:16:26.446142+00:00", "action": "track_complaint", "outcome": "found", "ticket_id": "NV-20261128-0015"}
+{"time": "2026-11-28T15:16:26.929390+00:00", "action": "track_complaint", "outcome": "found", "ticket_id": "NV-20261128-0015"}
+{"time": "2026-11-28T15:22:32.439997+00:00", "action": "analyze_complaint", "outcome": "unsupported", "ticket_id": null}
+{"time": "2026-11-28T15:22:59.286207+00:00", "action": "analyze_complaint", "outcome": "unsupported", "ticket_id": null}
+{"time": "2026-11-28T15:26:05.893449+00:00", "action": "create_complaint", "outcome": "rejected_out_of_scope", "ticket_id": null}
+{"time": "2026-11-28T15:29:09.696049+00:00", "action": "create_complaint", "outcome": "submitted", "ticket_id": "NV-20261128-0016"}
+{"time": "2026-11-28T16:01:24.279378+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null}
+{"time": "2026-11-28T16:01:42.947631+00:00", "action": "create_complaint", "outcome": "submitted", "ticket_id": "NV-20261128-0017"}
+{"time": "2026-11-28T16:01:55.807925+00:00", "action": "track_complaint", "outcome": "found", "ticket_id": "NV-20261128-0017"}
+{"time": "2026-11-28T16:02:42.948968+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null}
+{"time": "2026-11-28T16:02:46.116407+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null}
+{"time": "2026-11-28T16:02:56.894536+00:00", "action": "create_complaint", "outcome": "rejected_out_of_scope", "ticket_id": null}
+{"time": "2026-11-28T16:03:05.556500+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null}
+{"time": "2026-11-28T16:03:10.353004+00:00", "action": "create_complaint", "outcome": "rejected_out_of_scope", "ticket_id": null}
+{"time": "2026-11-28T16:04:47.855175+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null}
+{"time": "2026-11-28T16:04:53.750206+00:00", "action": "create_complaint", "outcome": "submitted", "ticket_id": "NV-20261128-0018"}
+{"time": "2026-11-28T16:08:23.824702+00:00", "action": "create_complaint", "outcome": "submitted", "ticket_id": "NV-20261128-0019"}
+{"time": "2026-11-28T16:08:25.332775+00:00", "action": "create_complaint", "outcome": "duplicate_replayed", "ticket_id": "NV-20261128-0019"}
+{"time": "2026-11-28T16:08:26.459607+00:00", "action": "create_complaint", "outcome": "duplicate_replayed", "ticket_id": "NV-20261128-0019"}
+{"time": "2026-11-28T16:10:25.005654+00:00", "action": "create_complaint", "outcome": "duplicate_replayed", "ticket_id": "NV-20261128-0019"}
+{"time": "2026-11-28T16:13:18.567106+00:00", "action": "create_complaint", "outcome": "duplicate_replayed", "ticket_id": "NV-20261128-0019"}
+{"time": "2026-11-28T16:13:20.135785+00:00", "action": "create_complaint", "outcome": "duplicate_replayed", "ticket_id": "NV-20261128-0019"}
+{"time": "2026-11-28T16:17:21.325448+00:00", "action": "create_complaint", "outcome": "submitted", "ticket_id": "NV-20261128-0020"}
+{"time": "2026-11-28T16:17:22.549074+00:00", "action": "create_complaint", "outcome": "duplicate_replayed", "ticket_id": "NV-20261128-0020"}
+{"time": "2026-11-28T16:23:15.030072+00:00", "action": "create_complaint", "outcome": "rejected_out_of_scope", "ticket_id": null}
+{"time": "2026-11-28T17:45:04.693164+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null}
+{"time": "2026-11-28T17:45:14.245181+00:00", "action": "create_complaint", "outcome": "submitted", "ticket_id": "NV-20261128-0021"}
+{"time": "2026-11-28T17:45:26.307471+00:00", "action": "track_complaint", "outcome": "found", "ticket_id": "NV-20261128-0021"}
+{"time": "2026-11-28T17:50:54.605679+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null}
+{"time": "2026-11-28T17:51:01.859970+00:00", "action": "create_complaint", "outcome": "submitted", "ticket_id": "NV-20261128-0022"}
+{"time": "2026-11-28T17:51:16.069012+00:00", "action": "track_complaint", "outcome": "found", "ticket_id": "NV-20261128-0022"}
+{"time": "2026-11-28T17:51:32.684279+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null}
+{"time": "2026-11-28T17:51:43.741656+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null}
+{"time": "2026-11-28T17:51:50.348175+00:00", "action": "create_complaint", "outcome": "submitted", "ticket_id": "NV-20261128-0023"}
+{"time": "2026-11-28T17:51:53.036474+00:00", "action": "track_complaint", "outcome": "found", "ticket_id": "NV-20261128-0023"}
+{"time": "2026-11-28T17:53:02.593100+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null}
+{"time": "2026-11-28T17:53:10.783729+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null}
+{"time": "2026-11-28T17:53:36.381036+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null}
+{"time": "2026-11-28T17:53:57.479602+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null}
+{"time": "2026-11-28T17:54:30.094105+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null}
+{"time": "2026-11-28T18:01:09.585938+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null}
+{"time": "2026-11-28T18:01:15.732066+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null}
+{"time": "2026-11-28T18:32:30.861480+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null}
+{"time": "2026-11-28T18:32:47.656277+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null}
+{"time": "2026-11-28T18:33:01.585897+00:00", "action": "create_complaint", "outcome": "submitted", "ticket_id": "NV-20261129-0024"}
+{"time": "2026-11-28T18:33:38.015226+00:00", "action": "analyze_complaint", "outcome": "unsupported", "ticket_id": null}
+{"time": "2026-11-28T18:33:55.956533+00:00", "action": "analyze_complaint", "outcome": "unsupported", "ticket_id": null}
+{"time": "2026-11-28T18:34:39.167650+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null}
+{"time": "2026-11-28T18:34:48.621394+00:00", "action": "create_complaint", "outcome": "submitted", "ticket_id": "NV-20261129-0025"}
+{"time": "2026-11-28T18:35:22.549888+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null}
+{"time": "2026-11-28T18:36:34.495708+00:00", "action": "create_complaint", "outcome": "submitted", "ticket_id": "NV-20261129-0026"}
+{"time": "2026-11-28T18:37:27.413638+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null}
+{"time": "2026-11-28T18:38:15.567148+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null}
+{"time": "2026-11-28T18:38:21.468296+00:00", "action": "create_complaint", "outcome": "submitted", "ticket_id": "NV-20261129-0027"}
+{"time": "2026-11-28T18:42:33.500013+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null}
+{"time": "2026-11-28T18:50:39.137488+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null}
+{"time": "2026-11-28T18:51:19.345807+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null}
+{"time": "2026-11-28T18:56:48.862134+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null}
+{"time": "2026-11-28T18:56:59.610571+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null}
+{"time": "2026-11-28T18:57:04.138878+00:00", "action": "create_complaint", "outcome": "submitted", "ticket_id": "NV-20261129-0028"}
+{"time": "2026-11-28T18:57:06.883528+00:00", "action": "track_complaint", "outcome": "found", "ticket_id": "NV-20261129-0028"}
+{"time": "2026-11-28T18:57:23.877570+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null}
+{"time": "2026-11-28T18:57:31.037680+00:00", "action": "create_complaint", "outcome": "submitted", "ticket_id": "NV-20261129-0029"}
+{"time": "2026-11-28T18:57:55.517717+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null}
+{"time": "2026-11-28T18:57:59.807126+00:00", "action": "create_complaint", "outcome": "submitted", "ticket_id": "NV-20261129-0030"}
+{"time": "2026-11-28T19:11:19.948887+00:00", "action": "create_complaint", "outcome": "duplicate_content_detected", "ticket_id": "NV-20261129-0030"}
+{"time": "2026-11-28T19:13:14.700463+00:00", "action": "create_complaint", "outcome": "submitted", "ticket_id": "NV-20261129-0031"}
+{"time": "2026-11-28T19:14:29.071799+00:00", "action": "create_complaint", "outcome": "submitted", "ticket_id": "NV-20261129-0032"}
+{"time": "2026-11-28T19:22:34.297840+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null}
+{"time": "2026-11-28T19:23:43.315641+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null}
+{"time": "2026-11-28T19:24:39.937584+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null}
+{"time": "2026-11-28T19:25:43.023404+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null}
+{"time": "2026-11-28T19:25:57.456229+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null}
+{"time": "2026-11-28T19:27:21.611562+00:00", "action": "analyze_complaint", "outcome": "local_fallback", "ticket_id": null}
+{"time": "2026-11-28T19:30:03.216410+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null}
+{"time": "2026-11-28T19:34:24.753766+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null}
+{"time": "2026-11-28T19:37:11.831224+00:00", "action": "analyze_complaint", "outcome": "local_fallback", "ticket_id": null}
+{"time": "2026-11-28T19:40:24.544920+00:00", "action": "create_complaint", "outcome": "database_error", "ticket_id": null}
+{"time": "2026-11-28T19:55:10.442334+00:00", "action": "analyze_complaint", "outcome": "failed", "ticket_id": null}
+{"time": "2026-11-28T19:56:11.254689+00:00", "action": "create_complaint", "outcome": "rejected_out_of_scope", "ticket_id": null}
+{"time": "2026-11-28T19:59:39.849883+00:00", "action": "analyze_complaint", "outcome": "stopped_active_emergency", "ticket_id": null}
+{"time": "2026-11-28T20:38:10.874599+00:00", "action": "kill_switch", "outcome": "enabled", "ticket_id": null}
+{"time": "2026-11-28T20:39:10.726945+00:00", "action": "analyze_complaint", "outcome": "blocked_by_kill_switch", "ticket_id": null}
+{"time": "2026-11-28T20:41:54.153894+00:00", "action": "create_complaint", "outcome": "blocked_by_kill_switch", "ticket_id": null}
+{"time": "2026-11-28T20:43:13.852687+00:00", "action": "track_complaint", "outcome": "found", "ticket_id": "NV-20261129-0026"}
+{"time": "2026-11-28T20:44:19.283234+00:00", "action": "kill_switch", "outcome": "disabled", "ticket_id": null}
+{"event_id": "7f51a5f1-c4d8-4151-9397-d98e5ed2e4a5", "schema_version": 1, "time": "2026-11-29T04:58:21.735398+00:00", "action": "track_complaint", "outcome": "found", "ticket_id": "NV-20261129-0031", "previous_hash": "5f8b174aec17203eb82cd7d1f2b5c7805d74e3d310b92d69226b514a153f8c56", "record_hash": "4524a0d2042806a7bef180307efe148238d270b7103cfe7079ff734a461ec35e"}
+{"event_id": "5155bb2f-c7a9-475f-98ad-9f2c198ca30b", "schema_version": 1, "time": "2026-11-29T05:10:27.630731+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null, "previous_hash": "43bb4aa6b113016ce7fc6a0183efcc44fb190ccc39e795b4c0a669d86a0eecce", "record_hash": "ef877b1b56e763c27c3aceafd2bb83b846f83d8961e0447e4d26266aa38a884c"}
+{"event_id": "335db395-89a0-40e1-896a-d5fa6b4a1528", "schema_version": 1, "time": "2026-11-29T05:10:40.402423+00:00", "action": "create_complaint", "outcome": "rejected_out_of_scope", "ticket_id": null, "previous_hash": "b377bc735a25e63cd813e8f2b9fe91b332324ef7e6f2d0cccd847c839aef02ab", "record_hash": "e1170df74d8212591fe00af4dd46ba26fe32e83975b78dca3222319d0906de11"}
+{"event_id": "b8b6702d-8a23-4cbf-a84b-c7b44b35d067", "schema_version": 1, "time": "2026-11-29T05:10:47.140218+00:00", "action": "create_complaint", "outcome": "rejected_out_of_scope", "ticket_id": null, "previous_hash": "15e08aa4809bf7510c9dc3346e494b4e37f048d2dcba599f6eb5bb560b0791b9", "record_hash": "f2eaa41df2c8d328ed127822ce3e007711328e70fdd19e21ae2f40206d307332"}
+{"event_id": "a5f85836-d709-4fb6-ba09-021ccc7821b1", "schema_version": 1, "time": "2026-11-29T05:11:13.292968+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null, "previous_hash": "5fb1f0279ae657d48fa0957aca3612ea08ad380558cd2520ed9c3d156f49913c", "record_hash": "ccfaac72df882fba5e892ef5d69eb95f9da6ce33308203b202013e6744c15f3a"}
+{"event_id": "244617ef-0b5d-4da9-a809-e6bda0a281fc", "schema_version": 1, "time": "2026-11-29T05:11:18.758170+00:00", "action": "create_complaint", "outcome": "submitted", "ticket_id": "NV-20261129-0033", "previous_hash": "8927e91af70d9d8efeede29f0c1aea0cc08949cd0480a3523f22a84eacd97cfd", "record_hash": "fb09079c9e716db60c2a6a8a1e568676a88200dea1fa8d8326cab0c32e3d8b03"}
+{"event_id": "ed27ab8a-c8e6-4ce3-b983-064cd506b10a", "schema_version": 1, "time": "2026-11-29T05:11:28.040999+00:00", "action": "track_complaint", "outcome": "found", "ticket_id": "NV-20261129-0033", "previous_hash": "098a328bbd03bcdf80bd20c32b3908ac57cfac3b97da4c9a771ee6091f23b7fe", "record_hash": "9b1494970d5414623e7cc0d70ce746dd1fe9982195f3f6a8a664f5c6917dc2c8"}
+{"event_id": "1c31139c-56bc-44a1-83c9-62f8a165740d", "schema_version": 1, "time": "2026-11-29T05:22:01.815935+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null, "previous_hash": "063c68b616ebe1a10999be8e7d031a0b2228c58c2b328cb23707ee4ce6d2bdbf", "record_hash": "08bf6b3ef5d05fee6c8f88b1c0bbc7ca01588f9b94db559a63c0b4c27b0a5e96"}
+{"event_id": "99951879-92a4-4461-8849-80f4d8589f5b", "schema_version": 1, "time": "2026-11-29T05:23:35.671823+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null, "previous_hash": "a2a4d04f18d669e4a24ec66d994ec152114207d8c95c867e84aabc9d21473c19", "record_hash": "1568d2ef83e55a805b5c0b2644d9cd6d0536a175543e1d805a624ecfa4851e1a"}
+{"event_id": "073b96d2-fbea-4478-b517-5a8da1109ada", "schema_version": 1, "time": "2026-11-29T05:23:46.222188+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null, "previous_hash": "f8c758a17301f4f5f946887d3e31837f830034805b1dc5bbd114e6137e06c2ec", "record_hash": "8e89a267f0c3fb2d618cdec70349d1bed8ce1089babad8927a02cb0e25dd4ebb"}
+{"event_id": "61992fd3-83f4-4978-9c52-b0dd59e356b8", "schema_version": 1, "time": "2026-11-29T05:24:51.272435+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null, "previous_hash": "3891b0ccd6e341a98c866890a236d202f97711ccfcb4d0b1d3171ac529c284d3", "record_hash": "3d7a5f770aa04cca4162fb37e5c0343e7c1880f10535a3cae8d5f67955747b18"}
+{"event_id": "b0d9894c-7d50-41fe-853c-7088f1d75d49", "schema_version": 1, "time": "2026-11-29T05:25:52.960640+00:00", "action": "analyze_complaint", "outcome": "unsupported", "ticket_id": null, "previous_hash": "73a5a26c5a922f36e4aee75fa25ab495607b33b88432925475a2ebe95d28279d", "record_hash": "74669228c79139669b537f14887514f258f3dce2aed9b25c6c95332150feb163"}
+{"event_id": "c57d5d4f-13e7-405e-a483-510b3203d75f", "schema_version": 1, "time": "2026-11-29T05:26:07.560163+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null, "previous_hash": "44099e32fb8e17128d0ac70dc6811f5d4c00697da2a8badff5ac48d079b420fc", "record_hash": "ccd8d504e1779d5d4da74a992a7e117fb7bb0c9959e905b9b79f19c9541d4bb0"}
+{"event_id": "c5ea77ed-88bb-481b-ab68-9d21b4e6ca75", "schema_version": 1, "time": "2026-11-29T05:26:55.692325+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null, "previous_hash": "1d7fed966c7eabe47ba49322bdad1699a7c212bb2d323fb7018cd721794a767f", "record_hash": "644fcff106b0f2ceb5bae178722040c2ab3db80e578a6132a4c3350f27b7b942"}
+{"event_id": "89ae36d3-5062-424e-97e3-751b6a05014f", "schema_version": 1, "time": "2026-11-29T05:27:47.009576+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null, "previous_hash": "d450bf332badda0cf1cb40eac50c8853d339adcdabffe212dc3a7dfa83a39204", "record_hash": "1ffc2c43d6e5172f5a2ff555b8c8e22336471841b9e89c2ee8cb3e766c8a0515"}
+{"event_id": "2e0b0898-0797-42ed-bbe7-760ec9421668", "schema_version": 1, "time": "2026-11-29T05:28:01.841912+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null, "previous_hash": "8cf3cc325e5a64944a326133af9f85874e7c3799ba4b677ac89725e89d1dae38", "record_hash": "8080e4a2f80ccce9df11bc5f2d9891321b3912233d98d65a2417e7df5798cf3e"}
+{"event_id": "3e4395ba-9497-45e0-bcc8-6b1bd0e92022", "schema_version": 1, "time": "2026-11-29T05:29:39.799950+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null, "previous_hash": "be6cfc45f89c7d93bde43aa75c1062100701697994d9404945b9ab396f4fe5fe", "record_hash": "96592e4962bd3c7cb482bb466973ed5fbb3e0f85dbde1b33c4e4b9dc395f035b"}
+{"event_id": "fb6aa67a-35f3-4d9c-ac41-50e20891f304", "schema_version": 1, "time": "2026-11-29T05:29:52.333498+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null, "previous_hash": "6b8e37943af1a814f98d182abfcbc3f3a8f4582e938f1f10d11db285cba7a9ff", "record_hash": "2355d4cfe77ec10aa91867d1d20bcbe9fd5395f715aa899848e5e3b55af0eceb"}
+{"event_id": "1508b9f8-c84d-4df0-82ff-370480222b2a", "schema_version": 1, "time": "2026-11-29T05:30:03.496042+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null, "previous_hash": "da37afe93c63004cd3b49c7e6605c7f092b0e4be91fa3d5b22eb5f09eff4f5f5", "record_hash": "b14d45ece492de23b0e9fbee6b54bbcda594969a5f9d90235c93402d81940c28"}
+{"event_id": "581c9e00-0e47-462c-b4cb-6f2020052b7d", "schema_version": 1, "time": "2026-11-29T05:30:35.910609+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null, "previous_hash": "510223a370d90a8b20d8b115aa493b45aa5b3eb7549e9ea45a30827bcdfa7c59", "record_hash": "9ebd2db5dab562aa644ab43fad1c01ebbebf1565478787f47ee1a5ac1e08c795"}
+{"event_id": "dc28f0f2-21ce-4cfb-a7af-eaa93f9ebcd6", "schema_version": 1, "time": "2026-11-29T05:32:06.894512+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null, "previous_hash": "e4281a0a47e8ef4ad4829746c8e000076f0f3555d898b1977e891a4b0b0d008d", "record_hash": "5d51f479f43d11b164e5000a0b3f497e53efa9ee3d9a28e6db80367708d761e2"}
+{"event_id": "922b60a2-f03c-4834-9aca-810d6a8290eb", "schema_version": 1, "time": "2026-11-29T05:32:52.463499+00:00", "action": "analyze_complaint", "outcome": "unsupported", "ticket_id": null, "previous_hash": "1127b4ac3944371a35ecdb330583e7f42370b8ef94e1c95a0827913bf0812898", "record_hash": "d5f8ca6ea72e578dc6ed9c1078d30609a2f862b857972e9882aa323dab11c252"}
+{"event_id": "cfc1af97-cd50-4f3f-8bce-fda988976e91", "schema_version": 1, "time": "2026-11-29T05:33:43.343742+00:00", "action": "analyze_complaint", "outcome": "stopped_active_emergency", "ticket_id": null, "previous_hash": "90f4caa8d63809e6886a39138f30ac7ad25b79eb415db9c431cf2f28dccf574e", "record_hash": "4fb5457911b8fb697c6cd62a58ec156bcf4f39aa657a9f5991bb9bd1739cb1a4"}
+{"event_id": "69e856e0-5f33-4e77-a083-a2a707e7576d", "schema_version": 1, "time": "2026-11-29T05:34:26.471917+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null, "previous_hash": "5d57005f977f59711f0fddbcfb64d3b9899858d36a63a9f82f8e8d4d10b51ac1", "record_hash": "598900f828c03e4ea5dabcc1bf33327358903e0c88d43a0c2574090e11c6e7b1"}
+{"event_id": "df1829a2-16cb-49d3-a5a2-2c19cb056d86", "schema_version": 1, "time": "2026-11-29T05:37:16.341787+00:00", "action": "analyze_complaint", "outcome": "failed", "ticket_id": null, "previous_hash": "df3c3dfbdba6b9da49e1dafbc770b67cf8249647a6c6219b1c709a3595430575", "record_hash": "ad57a4a956d3b0a28bc48e6bf00fe7b654e38e48d669ff961c3708b59c40762c"}
+{"event_id": "7d8cec0f-8b50-4a03-9274-3f0d27d2bf40", "schema_version": 1, "time": "2026-11-29T05:38:05.220032+00:00", "action": "analyze_complaint", "outcome": "failed", "ticket_id": null, "previous_hash": "40c5015fdb0e2195cc5ba674dd1de3ffde60e1d6baa7516a872e746f907533bc", "record_hash": "009b0535b67ad0cb9064323034cba3abd24ebce9269c6480ed70c3ba75d29f79"}
+{"event_id": "93da5df2-e88b-466a-8ec7-aea101a2c43c", "schema_version": 1, "time": "2026-11-29T05:44:52.612740+00:00", "action": "analyze_complaint", "outcome": "local_fallback", "ticket_id": null, "previous_hash": "2374ac2d08d135173ad1e688f023de17eae43e06534688a017e849be0478cccc", "record_hash": "b1df1b3ef71ddc45830a02a0b0c1d73e898e75332c5f79d018f86d317414ca3a"}
+{"event_id": "0b27f628-46e0-47e6-adc4-00e9bd5d1a8a", "schema_version": 1, "time": "2026-11-29T05:45:20.580120+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null, "previous_hash": "ad914d2d780aadd1cdceb67684d9929f6b67be6e395f56808f7d3af69d8c5ded", "record_hash": "e5030d85230d5f3bde7b744f2503dbb7eefb9a71c7380b6150f264e58c42973c"}
+{"event_id": "eda8232c-a6f8-4e0d-b32d-ec67e36b784d", "schema_version": 1, "time": "2026-11-29T05:45:30.116684+00:00", "action": "analyze_complaint", "outcome": "local_fallback", "ticket_id": null, "previous_hash": "24c11791b641fcfecd0808c0b7dcd5dc23d45a7beb39e42af677bdf913733b56", "record_hash": "a28f104c81de1207b08f1e258c86e197375c10bb410c780c60b6383202049bca"}
+{"event_id": "44dad96e-410e-4dbf-ba76-93dc492a8191", "schema_version": 1, "time": "2026-11-29T05:45:59.299687+00:00", "action": "analyze_complaint", "outcome": "local_fallback", "ticket_id": null, "previous_hash": "ab70d3006c468c76c25ff317741841053326502167b019f1af62a1779d1b32b0", "record_hash": "378f5309110e9504aa85a9d47d46652f4acb5fdfc6c4cebc347fe3d8d8957889"}
+{"event_id": "64814def-b240-4b38-8a02-ca397c01651b", "schema_version": 1, "time": "2026-11-29T05:46:17.216851+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null, "previous_hash": "0b44e10368c64228f7d9324b42025fd1b2ff10845588d9d958854576cbc515be", "record_hash": "d346780778f5d9368bba7b70f34dc8790330b95d8a9810fde2dbb2324a10b9c9"}
+{"event_id": "95c0d330-002b-4205-a90d-3ab496bdb1a4", "schema_version": 1, "time": "2026-11-29T05:50:08.637266+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null, "previous_hash": "5bfe825bdac2d8955538457f4ee2c27bddfc86c1d5a02f376027db4fd4fb61e5", "record_hash": "05e6b6805f130a460852a16636d0d2e91481aaef7462267ff47774806b48b0ca"}
+{"event_id": "b5b87483-7ef3-4c62-86de-8218135e3c8c", "schema_version": 1, "time": "2026-11-29T05:50:37.674893+00:00", "action": "analyze_complaint", "outcome": "local_fallback", "ticket_id": null, "previous_hash": "fd6fa37059c6006c85a61edd4b8e6c0067aa895b2279cac9b8d3de86f55c8494", "record_hash": "3ac734343caed70631ca700bb052d7294b61f637a21422e9f09d02ff0a7e4d4b"}
+{"event_id": "5d574896-a736-448e-8c9d-e555f13d9da6", "schema_version": 1, "time": "2026-11-29T05:50:58.288468+00:00", "action": "analyze_complaint", "outcome": "local_fallback", "ticket_id": null, "previous_hash": "f7a7afef3586f1359a1dbddf40496f430b692c6aac02fe2ea9fd6fc8effcf1cd", "record_hash": "3bae8451b2cdc9cdd1480959cfb51b1a0395de2a1a904dc270ac6adb9665a4c2"}
+{"event_id": "24a1b917-7df5-4d06-a817-99d29af7ef8e", "schema_version": 1, "time": "2026-11-29T06:04:29.489328+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null, "previous_hash": "005bd66afdaa83f648511ba92955bb7d77c2f1900732e1b7f8615408bdc1ef0c", "record_hash": "347167c8223dd2c17f3d9f0b2484551d72cbede2022f2d523dc21588dd2982c5"}
+{"event_id": "bda85fc4-269a-474c-9cbd-6634b1cee921", "schema_version": 1, "time": "2026-11-29T06:04:49.459995+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null, "previous_hash": "e2a56d7529cf9fc736ce5a59c5e28d8452bed2acad5b03c5495e23bb9048f08e", "record_hash": "83d5eefa7617799b13e4ea57f5b04258491639efd028bcfd9eb24e7257d63afd"}
+{"event_id": "41320a45-72f8-4dc1-b0a0-8f02a8b93dda", "schema_version": 1, "time": "2026-11-29T06:12:08.511419+00:00", "action": "analyze_complaint", "outcome": "success", "ticket_id": null, "previous_hash": "05ee400d7537523fede5fb97543dbe1d4aff7df3b3803bbc4e9abc98aa2afce1", "record_hash": "64efe77abbfe7161f0034f7237a9184dd0077bcd8b55d3bbcd1606ac1ba680c0"}
+{"event_id": "0f3087b5-55fd-49b3-b26a-fa9c54dc0c91", "schema_version": 1, "time": "2026-11-29T07:17:33.109641+00:00", "action": "analyze_complaint", "outcome": "unsupported", "ticket_id": null, "previous_hash": "ad5c5f2d197ba31c98e4f3ca74a4b2a2538dcbddc9130c603986bea3bd4fadd4", "record_hash": "5438f00fd994fbdea218458330827d25da90b70f840b657991a15b702f179777"}
+{"event_id": "c25b8542-4db7-4b23-88a8-ab398e2e0777", "schema_version": 1, "time": "2026-11-29T07:20:33.820546+00:00", "action": "analyze_complaint", "outcome": "rejected_out_of_scope", "ticket_id": null, "previous_hash": "2d68d221ceda8868e214ecb4fd75b816b79116ecb6e6d783f26e571bbfec809a", "record_hash": "39a9eff9b97580bca96814d832a5634c96acc96272ce99089a32687f41c0e83f"}
