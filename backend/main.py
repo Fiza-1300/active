@@ -5,6 +5,7 @@ import sqlite3
 import secrets
 import hashlib
 import uuid
+import unicodedata
 from fastapi import FastAPI, HTTPException, Header
 from pathlib import Path
 from datetime import datetime, timezone, timedelta
@@ -105,6 +106,15 @@ def initialize_database():
         INSERT OR IGNORE INTO app_control
         (id, kill_switch_enabled)
         VALUES (1, 0)
+    """)
+    connection.execute("""
+        CREATE TABLE IF NOT EXISTS complaint_approvals (
+            approval_token TEXT PRIMARY KEY,
+            submission_key TEXT NOT NULL,
+            payload_hash TEXT NOT NULL,
+            created_at TEXT NOT NULL,
+            used INTEGER NOT NULL DEFAULT 0
+        )
     """)
 
     connection.commit()
@@ -351,6 +361,13 @@ def classify_road_complaint(description: str):
             "सड़क ढह",
             "भूकंप से सड़क",
             "सड़क बह गई",
+            "गद्दा",
+            "गद्दे",
+            "गड्ढों",
+            "सड़क पर गद्दा",
+            "सड़क डैमेज",
+            "रोड डैमेज",
+            "डैमेज हो गया",
         ),
         "construction_issue": (
             "poor road construction",
@@ -411,6 +428,25 @@ def classify_road_complaint(description: str):
             "पॉटहोल",
             "पॉट होल",
             "पिट-होल",
+            "पोथोल",
+            "पॉथोल",
+            "पोटहोल",
+            "पोट होल",
+            "बड़ा पोथोल",
+            "बड़ी पोथोल",
+            "बड़ा पोटहोल",
+            "बड़ी पोटहोल",
+            "pothol",
+            "pot hole",
+            "bada dig",
+            "bada gaddha",
+            "bada gadda",
+            "gaddha",
+            "gadda",
+            "gaddhe",
+            "gadde",
+            "पिटोल",
+            "पोथोल",
         ),
     }
 
@@ -421,10 +457,27 @@ def classify_road_complaint(description: str):
     return None
 
 
+def normalize_unicode_text(value: str) -> str:
+    """Normalize text without deleting Hindi/Devanagari vowel marks."""
+    value = unicodedata.normalize("NFC", value.casefold())
+
+    # Treat straight/curly apostrophes equivalently: don't -> dont.
+    value = value.replace("’", "'").replace("'", "")
+
+    cleaned = []
+    for char in value:
+        category = unicodedata.category(char)
+        # Keep letters, combining marks (matras/anusvara), numbers and spaces.
+        if category[0] in {"L", "M", "N"} or char.isspace():
+            cleaned.append(char)
+        else:
+            cleaned.append(" ")
+
+    return " ".join("".join(cleaned).split())
+
+
 def normalize_complaint_text(value: str) -> str:
-    value = value.casefold()
-    value = re.sub(r"[^\w\s]", " ", value)
-    return " ".join(value.split())
+    return normalize_unicode_text(value)
 
 
 def extract_corrected_location(text: str):
@@ -485,6 +538,17 @@ class ComplaintSubmission(BaseModel):
     submission_key: str = Field(min_length=16, max_length=100)
     category: str = Field(default="", max_length=50)
     road_blocked: bool = False
+    approval_token: str = Field(min_length=20, max_length=200)
+
+
+class ComplaintApprovalRequest(BaseModel):
+    description: str = Field(min_length=3, max_length=500)
+    location: str = Field(min_length=3, max_length=250)
+    landmark: str = Field(default="", max_length=250)
+    submission_key: str = Field(min_length=16, max_length=100)
+    category: str = Field(max_length=50)
+    road_blocked: bool = False
+    confirmation: str = Field(min_length=1, max_length=120)
 
 
 class TrackingRequest(BaseModel):
@@ -493,6 +557,192 @@ class TrackingRequest(BaseModel):
 
 class KillSwitchRequest(BaseModel):
     enabled: bool
+
+
+def normalize_confirmation(value: str) -> str:
+    return normalize_unicode_text(value)
+
+
+def classify_confirmation(value: str) -> str:
+    """Return yes, no, or unclear. Only explicit affirmative language approves."""
+    confirmation = normalize_confirmation(value)
+    words = set(confirmation.split())
+
+    negative_words = {
+        normalize_confirmation(term)
+        for term in (
+            "no",
+            "nope",
+            "cancel",
+            "not",
+            "dont",
+            "don't",
+            "nahi",
+            "nahin",
+            "mat",
+            "radd",
+            "नहीं",
+            "नही",
+            "मत",
+            "रद्द",
+        )
+    }
+
+    # Any explicit negative term wins, even when the speaker also says yes.
+    if words.intersection(negative_words):
+        return "no"
+
+    accepted_phrases = tuple(
+        normalize_confirmation(term)
+        for term in (
+            "yes",
+            "yeah",
+            "yep",
+            "okay",
+            "ok",
+            "sure",
+            "of course",
+            "confirm",
+            "confirmed",
+            "save",
+            "save it",
+            "save my complaint",
+            "yes save",
+            "yes save my complaint",
+            "yes confirm",
+            "haan",
+            "han",
+            "haan save karo",
+            "haan save kar do",
+            "haan meri complaint save karo",
+            "ji",
+            "ji haan",
+            "हाँ",
+            "हां",
+            "जी",
+            "जी हाँ",
+            "जी हां",
+            "हाँ सेव करो",
+            "हां सेव करो",
+            "हाँ सेव कर दो",
+            "हां सेव कर दो",
+            "शिकायत सेव करो",
+            "शिकायत दर्ज करो",
+            "हाँ शिकायत दर्ज करो",
+            "हां शिकायत दर्ज करो",
+            "बिल्कुल",
+            "बिलकुल",
+            "ठीक है",
+            "bilkul",
+            "theek hai",
+            "thik hai",
+        )
+    )
+
+    if any(
+        confirmation == phrase or confirmation.startswith(phrase + " ")
+        for phrase in accepted_phrases
+    ):
+        return "yes"
+
+    return "unclear"
+
+
+def complaint_payload_hash(
+    description, location, landmark, submission_key, category, road_blocked
+):
+    payload = {
+        "description": description.strip(),
+        "location": location.strip(),
+        "landmark": landmark.strip(),
+        "submission_key": submission_key.strip(),
+        "category": category,
+        "road_blocked": bool(road_blocked),
+    }
+
+    canonical = json.dumps(
+        payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False
+    )
+
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
+@app.post("/api/complaints/approve")
+def approve_complaint(request: ComplaintApprovalRequest):
+
+    if is_kill_switch_enabled():
+        raise HTTPException(status_code=503, detail="Application is paused.")
+
+    description = request.description.strip()
+    location = request.location.strip()
+    landmark = request.landmark.strip()
+    submission_key = request.submission_key.strip()
+
+    if not is_specific_location(location):
+        raise HTTPException(status_code=400, detail="A specific location is required.")
+
+    category = classify_road_complaint(description)
+
+    if category is None:
+        raise HTTPException(status_code=400, detail="Unsupported road complaint.")
+
+    decision = classify_confirmation(request.confirmation)
+
+    if decision == "no":
+        log_event("complaint_approval", "rejected")
+        raise HTTPException(
+            status_code=400,
+            detail="Complaint cancelled. No approval recorded.",
+        )
+
+    if decision != "yes":
+        log_event("complaint_approval", "rejected")
+        raise HTTPException(
+            status_code=400,
+            detail="Please clearly say Yes to save or No to cancel.",
+        )
+
+    payload_hash = complaint_payload_hash(
+        description, location, landmark, submission_key, category, request.road_blocked
+    )
+
+    approval_token = secrets.token_urlsafe(32)
+    created_at = datetime.now(timezone.utc).isoformat()
+
+    connection = get_connection()
+
+    try:
+        connection.execute(
+            "DELETE FROM complaint_approvals WHERE created_at < ?",
+            ((datetime.now(timezone.utc) - timedelta(minutes=10)).isoformat(),),
+        )
+
+        connection.execute(
+            """
+            INSERT INTO complaint_approvals
+            (approval_token, submission_key, payload_hash, created_at, used)
+            VALUES (?, ?, ?, ?, 0)
+            """,
+            (approval_token, submission_key, payload_hash, created_at),
+        )
+
+        connection.commit()
+
+    except sqlite3.Error:
+        connection.rollback()
+        raise HTTPException(status_code=500, detail="Could not record approval.")
+
+    finally:
+        connection.close()
+
+    log_event("complaint_approval", "approved")
+
+    return {
+        "approved": True,
+        "approval_token": approval_token,
+        "expires_in_seconds": 600,
+        "message": "Citizen approval recorded.",
+    }
 
 
 # ---------------- HOME PAGE ----------------
@@ -1092,6 +1342,50 @@ def create_complaint(request: ComplaintSubmission):
     connection = get_connection()
 
     try:
+
+        approval = connection.execute(
+            """
+            SELECT submission_key, payload_hash, created_at, used
+            FROM complaint_approvals
+            WHERE approval_token = ?
+            """,
+            (request.approval_token,),
+        ).fetchone()
+
+        if approval is None or approval["used"]:
+            raise HTTPException(
+                status_code=403, detail="Valid citizen approval is required."
+            )
+
+        approval_time = datetime.fromisoformat(approval["created_at"])
+
+        if datetime.now(timezone.utc) - approval_time > timedelta(minutes=10):
+            raise HTTPException(status_code=403, detail="Citizen approval has expired.")
+
+        expected_hash = complaint_payload_hash(
+            description, location, landmark, submission_key, category, road_blocked
+        )
+
+        if approval["submission_key"] != submission_key or not secrets.compare_digest(
+            approval["payload_hash"], expected_hash
+        ):
+            raise HTTPException(
+                status_code=403, detail="Approval does not match complaint details."
+            )
+
+        consumed = connection.execute(
+            """
+            UPDATE complaint_approvals
+            SET used = 1
+            WHERE approval_token = ? AND used = 0
+            """,
+            (request.approval_token,),
+        )
+
+        if consumed.rowcount != 1:
+            raise HTTPException(
+                status_code=403, detail="Approval has already been used."
+            )
         existing = connection.execute(
             """
             SELECT id, ticket_id, description, location,
@@ -1130,7 +1424,7 @@ def create_complaint(request: ComplaintSubmission):
                     """,
                     (category, int(road_blocked), existing["id"]),
                 )
-                connection.commit()
+            connection.commit()
 
             log_event("create_complaint", "duplicate_replayed", existing["ticket_id"])
 
@@ -1174,7 +1468,7 @@ def create_complaint(request: ComplaintSubmission):
             ) == normalize_complaint_text(location)
 
             if same_description and same_location:
-
+                connection.commit()
                 log_event(
                     "create_complaint",
                     "duplicate_content_detected",

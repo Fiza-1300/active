@@ -362,6 +362,18 @@
         let currentRoadBlocked = false;
         let voiceInputCaptured = false;
         let lastInputUsedVoice = false;
+        let approvalRecognition = null;
+
+        let approvalAttempts = 0;
+        function retryApproval(msg) {
+            if (approvalAttempts >= 2) {
+                document.getElementById("status").innerText =
+                    "Could not hear clearly. Please press the confirm button.";
+                return;
+            }
+            approvalAttempts++;
+            speak(msg, () => startApprovalListening());
+        }
 
         function createSubmissionKey() {
 
@@ -381,6 +393,92 @@
             );
         }
 
+        // ---------------- VOICE APPROVAL ----------------
+
+        function startApprovalListening() {
+
+            const SpeechRecognition =
+                window.SpeechRecognition ||
+                window.webkitSpeechRecognition;
+
+            if (!SpeechRecognition) {
+                document.getElementById("status").innerText =
+                    "Voice confirmation unavailable. Please use the button.";
+                return;
+            }
+
+            approvalRecognition = new SpeechRecognition();
+
+            approvalRecognition.lang =
+                document.getElementById("language").value;
+
+            approvalRecognition.continuous = false;
+            approvalRecognition.interimResults = false;
+            approvalRecognition.maxAlternatives = 3;
+
+            let receivedAnswer = false;
+
+            approvalRecognition.onstart = () => {
+                document.getElementById("status").innerText =
+                    "🎤 Listening for your YES or NO confirmation...";
+            };
+
+            approvalRecognition.onresult = (event) => {
+
+                receivedAnswer = true;
+
+                const answer =
+                    event.results[0][0].transcript.trim();
+
+                // Display exactly what the microphone recognized
+                document.getElementById("reply").innerText =
+                    "🎤 I heard your confirmation: " + answer;
+
+                const normalized = answer.toLowerCase().trim();
+
+                const negative = /^(no|nope|cancel|don't save|dont save|नहीं|नही|नहीं सेव|नही सेव|रद्द)(\s|$)/i;
+
+                if (negative.test(normalized)) {
+
+                    currentComplaint = null;
+
+                    document.getElementById("submitButton").style.display =
+                        "none";
+
+                    document.getElementById("status").innerText =
+                        "Complaint cancelled. Nothing was saved.";
+
+                    speak("Your complaint has been cancelled.");
+                    return;
+                }
+
+                document.getElementById("status").innerText =
+                    "Confirmation captured. Processing your response...";
+
+                submitComplaint(answer);
+            };
+
+            approvalRecognition.onerror = (event) => {
+                document.getElementById("status").innerText =
+                    "Confirmation microphone error: " + event.error +
+                    ". Please use the confirmation button.";
+            };
+
+            approvalRecognition.onend = () => {
+                if (!receivedAnswer) {
+                    retryApproval(document.getElementById("language").value === "hi-IN"
+                        ? "मुझे जवाब सुनाई नहीं दिया। कृपया हाँ या नहीं बोलें।"
+                        : "I didn't hear you. Please say yes or no.");
+                }
+            };
+
+            try {
+                approvalRecognition.start();
+            } catch (error) {
+                document.getElementById("status").innerText =
+                    "Could not start confirmation microphone. Use the button.";
+            }
+        }
 
         // ---------------- VOICE OUTPUT ----------------
 
@@ -508,6 +606,12 @@
 
         // ---------------- AI ANALYSIS ----------------
 
+        async function readJson(response) {
+            const text = await response.text();
+            try { return JSON.parse(text); }
+            catch { return { detail: "Server error " + response.status + ". Check terminal." }; }
+        }
+
         async function analyzeComplaint() {
             const voiceRun = lastInputUsedVoice;
             lastInputUsedVoice = false;
@@ -629,10 +733,28 @@
                     notice.style.display = "block";
 
                     notice.innerText =
-                        "All details collected. Please review your complaint and click Confirm & Submit Complaint to save it.";
+                        "Review the details. After the AI reads them aloud, say YES to save or NO to cancel. The button is available as a manual fallback.";
 
                     document.getElementById("status").innerText =
-                        "Details are ready. Please review and confirm submission.";
+                        "Details ready. The assistant will listen for your YES or NO confirmation.";
+                    const language = document.getElementById("language").value;
+
+                    const categoryNames = {
+                        surface_damage: "Road Surface Damage",
+                        structural_damage: "Structural Road Damage",
+                        road_obstruction: "Road Obstruction",
+                        construction_issue: "Road Construction Problem",
+                        accident_hazard: "Accident-related Road Hazard"
+                    };
+
+                    const summary = language === "hi-IN"
+                        ? `आपकी शिकायत का विवरण है। ${currentComplaint.description}। स्थान: ${currentComplaint.location}। क्या आप इसे सेव करना चाहते हैं? हाँ सेव करने के लिए हाँ बोलें, रद्द करने के लिए नहीं बोलें।`
+                        : `Your complaint is ${currentComplaint.description}. Location: ${currentComplaint.location}. Category: ${categoryNames[currentCategory] || "Road problem"}. Say yes, save my complaint, to confirm, or no, cancel, to cancel.`;
+
+                    speak(summary, () => {
+                        startApprovalListening();
+                    });
+
 
                 } else {
 
@@ -692,18 +814,20 @@
 
         // ---------------- SUBMIT COMPLAINT ----------------
 
-        async function submitComplaint() {
+        async function submitComplaint(confirmation = null) {
             if (!currentComplaint) {
                 alert("Please complete the complaint details first.");
                 return;
             }
 
-            const confirmed = window.confirm(
-                "Save this complaint in the local demo system?"
-            );
+            if (confirmation === null) {
+                const confirmed = window.confirm(
+                    "Save this complaint in the local demo system?"
+                );
 
-            if (!confirmed) {
-                return;
+                if (!confirmed) return;
+
+                confirmation = "confirm";
             }
 
             const button =
@@ -716,6 +840,24 @@
 
             try {
 
+                const approvalResponse = await fetch("/api/complaints/approve", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        ...currentComplaint,
+                        submission_key: currentSubmissionKey,
+                        category: currentCategory,
+                        road_blocked: currentRoadBlocked,
+                        confirmation: confirmation
+                    })
+                });
+
+                const approvalData = await readJson(approvalResponse);
+                if (!approvalResponse.ok) {
+                    throw new Error(approvalData.detail || "Approval failed.");
+                }
                 const response = await fetch("/api/complaints", {
 
                     method: "POST",
@@ -728,12 +870,13 @@
                         ...currentComplaint,
                         submission_key: currentSubmissionKey,
                         category: currentCategory,
-                        road_blocked: currentRoadBlocked
+                        road_blocked: currentRoadBlocked,
+                        approval_token: approvalData.approval_token
+
                     })
                 });
 
-                const data = await response.json();
-
+                const data = await readJson(response);
                 if (!response.ok) {
                     throw new Error(data.detail || "Submission failed.");
                 }
@@ -782,12 +925,14 @@
                     behavior: "smooth"
                 });
 
-            } catch (error) {
-
-                document.getElementById("status").innerText =
-                    "Submission error: " + error.message;
-
-            } finally {
+            }
+            catch (error) {
+                document.getElementById("status").innerText = "Submission error: " + error.message;
+                if (error.message.includes("clearly say Yes")) {
+                    retryApproval("Sorry, I didn't catch that. Please say yes to save or no to cancel.");
+                }
+            }
+            finally {
 
                 button.disabled = false;
             }
